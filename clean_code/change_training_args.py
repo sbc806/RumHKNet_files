@@ -36,5 +36,5 @@ for step in step_class:
         print("Replacing:",each_arg,arg_value)
         microhk_args_dict[each_arg]=arg_value.replace("lucaprot","microhk")
         print("Replaced:",each_arg,microhk_args_dict[each_arg])
-  torch.save(argparse.Namespace(**microhk_args_dict,os.path.join(model_path,"training_args.bin"))
+  torch.save(argparse.Namespace(**microhk_args_dict),os.path.join(model_path,"training_args.bin"))
   print()
