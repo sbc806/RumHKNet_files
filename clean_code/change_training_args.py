@@ -13,9 +13,9 @@ for step in step_class:
   microhk_args=torch.load(os.path.join(model_path,"training_args_original.bin"),weights_only=False)
   print(microhk_args.__dict__)
   print()
-  
-  for each_arg in microhk_args:
-    arg_value=microhk_args[each_arg]
+  microhk_args_dict=microhk_args.__dict__
+  for each_arg in microhk_args_dict:
+    arg_value=microhk_args_dict[each_arg]
 
     assert "lucaprot" not in each_arg
     assert "LucaProt" not in each_arg
@@ -32,6 +32,6 @@ for step in step_class:
 
     if "lucaprot" in arg_value:
       print("Replacing:",each_arg,arg_value)
-      microhk_args[each_arg]=arg_value.replace("lucaprot","microhk")
-      print("Replaced:",each_arg,microhk_args[each_arg])
+      microhk_args_dict[each_arg]=arg_value.replace("lucaprot","microhk")
+      print("Replaced:",each_arg,microhk_args_dict[each_arg])
   print()
