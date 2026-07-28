@@ -24,14 +24,15 @@ for step in step_class:
     assert "rumhknet" not in each_arg
     assert "RumHKNet" not in each_arg
 
-    assert "LucaProt" not in arg_value
-    assert "lucapcycle" not in arg_value
-    assert "LucaPCycle" not in arg_value
-    assert "rumhknet" not in arg_value
-    assert "RumHKNet" not in arg_value
+    if isinstance(arg_value,str):
+      assert "LucaProt" not in arg_value
+      assert "lucapcycle" not in arg_value
+      assert "LucaPCycle" not in arg_value
+      assert "rumhknet" not in arg_value
+      assert "RumHKNet" not in arg_value
 
-    if "lucaprot" in arg_value:
-      print("Replacing:",each_arg,arg_value)
-      microhk_args_dict[each_arg]=arg_value.replace("lucaprot","microhk")
-      print("Replaced:",each_arg,microhk_args_dict[each_arg])
+      if "lucaprot" in arg_value:
+        print("Replacing:",each_arg,arg_value)
+        microhk_args_dict[each_arg]=arg_value.replace("lucaprot","microhk")
+        print("Replaced:",each_arg,microhk_args_dict[each_arg])
   print()
