@@ -1,6 +1,6 @@
 import os as os
 import pandas as pd
-impotr numpet numpy as np
+import numpy as np
 
 
 dir_path="/home/schen123/projects/rrg-gaunuofa/schen123/kinases/sbc806/MicroHK"
