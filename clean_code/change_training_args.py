@@ -11,3 +11,25 @@ for step in step_class:
   model_path=os.path.join(dir_path,f"{step}/both/{step_class[step]}/seq_level/microhk/seq_matrix")
   microhk_args=torch.load(os.path.join(model_path,"training_args_original.bin"),weights_only=False)
   print(microhk_args.__dict__)
+
+  for each_arg in microhk_args:
+    arg_value=microhk_args[each_arg]
+
+    assert "lucaprot" not in each_arg
+    assert "LucaProt" not in each_arg
+    assert "lucapcycle" not in each_arg
+    assert "LucaPCycle" not in each_arg
+    assert "rumhknet" not in each_arg
+    assert "RumHKNet" not in each_arg
+
+    assert "LucaProt" not in arg_value
+    assert "lucapcycle" not in arg_value
+    assert "LucaPCycle" not in arg_value
+    assert "rumhknet" not in arg_value
+    assert "RumHKNet" not in arg_value
+
+    if "lucaprot" in arg_value:
+      print("Replacing:",each_arg,arg_value)
+      microhk_args[each_arg]=arg_value.replace"("lucaprot","microhk")
+      print("Replaced:",each_arg,microhk_args[each_arg])
+  print()
