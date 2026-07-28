@@ -10,4 +10,4 @@ step_class={"step_1":"binary_class"}
 for step in step_class:
   model_path=os.path.join(dir_path,f"{step}/both/{step_class[step]}/seq_level/microhk/seq_matrix")
   microhk_args=torch.load(os.path.join(model_path,"training_args_original.bin"),weights_only=False)
-  print(microhk_args)
+  print(microhk_args.__dict__)
