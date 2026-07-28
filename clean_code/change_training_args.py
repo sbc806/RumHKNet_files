@@ -30,6 +30,6 @@ for step in step_class:
 
     if "lucaprot" in arg_value:
       print("Replacing:",each_arg,arg_value)
-      microhk_args[each_arg]=arg_value.replace"("lucaprot","microhk")
+      microhk_args[each_arg]=arg_value.replace("lucaprot","microhk")
       print("Replaced:",each_arg,microhk_args[each_arg])
   print()
