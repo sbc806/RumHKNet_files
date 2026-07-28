@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 import torch
 
-dir_path="/home/schen123/projects/rrg-gaunuofa/schen123/kinases/sbc806/MicroHK/models"
+dir_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/sbc806/MicroHK/models"
 
 # step_class={"step_1":"binary_class","step_2":"binary_class","step_3":"multi_class","step_4":"multi_class"}
 step_class={"step_1":"binary_class"}
