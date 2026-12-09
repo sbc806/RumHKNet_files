@@ -20,3 +20,12 @@ for i,subdir in enumerate(subdirs):
   print(train_df.columns)
   print(test_df.columns)
   
+train_test_df=pd.concat([train_df,test_df],axis=0)
+print(len(train_df)+len(test_df),len(train_test_df),train_test_df.columns)
+
+train_test_df_small=train_test_df[train_test_df["seq"].str.len()<=1500]
+train_test_df_large=train_test_df[train_test_df["seq"].str.len()>1500]
+
+print(len(train_test_df_small),train_test_df_large))
+
+print()
