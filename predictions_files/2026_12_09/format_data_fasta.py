@@ -23,14 +23,14 @@ for i,subdir in enumerate(subdirs):
   train_test_df=pd.concat([train_df,test_df],axis=0)
   print(len(train_df)+len(test_df),len(train_test_df),train_test_df.columns)
 
-  with open(os.path.join(kinases_dataset_path,f"fasta/{subdir}/train/train.fasta"),"w") as f:
+  with open(os.path.join(kinases_dataset_path,f"fasta/{subdir}/train.fasta"),"w") as f:
     for j in range(0,len(train_df)):
       seq_id=train_df["seq_id"].iloc[j]
       seq=train_df["seq"].iloc[j]
       f.write(f">{seq_id}\n")
       f.write(f"{seq}\n")
 
-  with open(os.path.join(kinases_dataset_path,f"fasta/{subdir}/test/test.fasta"),"w") as f:
+  with open(os.path.join(kinases_dataset_path,f"fasta/{subdir}/test.fasta"),"w") as f:
     for j in range(0,len(test_df)):
       seq_id=test_df["seq_id"].iloc[j]
       seq=test_df["seq"].iloc[j]
