@@ -32,17 +32,17 @@ for i,subdir in enumerate(subdirs):
     end_num=1200000
     # train_test_df_small[:end_num][["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_0.csv"),index=False)
     # train_test_df_small[end_num:][["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_1.csv"),index=False)
-    print(len(test_df))
-    test_df[["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_test.csv"),index=False)
-  else:
-    
+    # print(len(test_df))
+    # test_df[["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_test.csv"),index=False)
+  elif i==3:
+    print(subdir)
     # train_test_df_small[["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_0.csv"),index=False)
     print(len(train_df),len(test_df))
     num_each=200000
-    train_df[:num_each][["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_0.csv"),index=False)
-    train_df[num_each:num_each*2][["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_1.csv"),index=False)
-    train_df[num_each*2:][["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_2.csv"),index=False)
-    test_df[["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_test.csv"),index=False)
+    train_df[:num_each][["seq_id","seq","batch"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_0.csv"),index=False)
+    train_df[num_each:num_each*2][["seq_id","seq","batc"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_1.csv"),index=False)
+    train_df[num_each*2:][["seq_id","seq","batch"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_2.csv"),index=False)
+    test_df[["seq_id","seq","batch"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_test.csv"),index=False)
                                                                     
   # train_test_df_large[["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_large.csv"),index=False)
   
