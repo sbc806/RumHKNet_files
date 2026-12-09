@@ -8,10 +8,14 @@ subdirs=["step_1_non_kinases_preprocessed","extra_p_2_class_v3_kinases_only","st
 
 for i,subdir in enumerate(subdirs):
   dir_path=os.path.join(kinases_dataset_path,subdir)
-  
-  train_df=pd.read_csv(os.path.join(dir_path,"train/train.csv"))
+  if i<=1:
+    additional_dirs="protein/binary_class"
+  else:
+    additional_dirs="protein/multi_class"
+    
+  train_df=pd.read_csv(os.path.join(dir_path,f"{additional_dirs}/train/train.csv"))
 
-  test_df=pd.read_csv(os.path.join(dir_path,"test/test.csv"))
+  test_df=pd.read_csv(os.path.join(dir_path,f"{additional_dirs}/test/test.csv"))
   print(i,subdir,len(train_df),len(test_df))
   print(train_df.columns)
   print(test_df.columns)
