@@ -1,0 +1,18 @@
+import pandas as pd
+import os as os
+import numpy as np
+
+kinases_dataset_path="/home/schen123/projects/rrg-guanuofa/kinases/kinases_dataset"
+
+subdirs=["step_1_non_kinases_preprocessed","extra_p_2_class_v3_kinases_only","step_3_11_family","extra_p_133_class_v3_batch"]
+
+for i,subdir in enumerate(subdirs):
+  dir_path=os.path.join(kinases_dataset_path,subdir)
+  
+  train_df=pd.read_csv(os.path.join(dir_path,"train/train.csv"))
+
+  test_df=pd.read_csv(os.path.join(dir_path,"test/test.csv"))
+  print(i,subdir,len(train_df),len(test_df))
+  print(train_df.columns)
+  print(test_df.columns)
+  
