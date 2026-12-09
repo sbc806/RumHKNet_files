@@ -5,7 +5,7 @@ import numpy as np
 kinases_dataset_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset"
 
 subdirs=["step_1_non_kinases_preprocessed","extra_p_2_class_v3_kinases_only","step_3_11_family","extra_p_133_class_v3_batch"]
-
+save_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/predictions/predictions_dataset"
 for i,subdir in enumerate(subdirs):
   dir_path=os.path.join(kinases_dataset_path,subdir)
   if i<=1:
@@ -26,6 +26,13 @@ for i,subdir in enumerate(subdirs):
   train_test_df_small=train_test_df[train_test_df["seq"].str.len()<=1500]
   train_test_df_large=train_test_df[train_test_df["seq"].str.len()>1500]
 
-  print(len(train_test_df_small),len(train_test_df_large))
+  print(len(train_test_df_small),len(train_test_df_large),len(train_test_df_small)+len(train_test_df_large))
 
+  if i<=1:
+    train_test_df_small[:1200000][["seq_id,"seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_0.csv"),index=False)
+    train_test_df_small[1200000:][["seq_id","seq"]].to_csv(os.path.join(save_path,"step_{i+1}/2026_12_09_train_test_small_1.csv"),index=False)
+  else:
+    train_test_df_small[["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_1.csv"),index=False)
+  train_test_df_large[["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_large.csv"),index=False)
+  
   print()
