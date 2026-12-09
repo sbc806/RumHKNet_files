@@ -2,7 +2,7 @@ import pandas as pd
 import os as os
 import numpy as np
 
-kinases_dataset_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/kinases_dataset"
+kinases_dataset_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset"
 
 subdirs=["step_1_non_kinases_preprocessed","extra_p_2_class_v3_kinases_only","step_3_11_family","extra_p_133_class_v3_batch"]
 
