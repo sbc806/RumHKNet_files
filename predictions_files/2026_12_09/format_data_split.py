@@ -29,8 +29,9 @@ for i,subdir in enumerate(subdirs):
   print(len(train_test_df_small),len(train_test_df_large),len(train_test_df_small)+len(train_test_df_large))
 
   if i<=1:
-    train_test_df_small[:1200000][["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_0.csv"),index=False)
-    train_test_df_small[1200000:][["seq_id","seq"]].to_csv(os.path.join(save_path,"step_{i+1}/2026_12_09_train_test_small_1.csv"),index=False)
+    end_num=1200000
+    train_test_df_small[:end_num][["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_0.csv"),index=False)
+    train_test_df_small[end_num:][["seq_id","seq"]].to_csv(os.path.join(save_path,"step_{i+1}/2026_12_09_train_test_small_1.csv"),index=False)
   else:
     train_test_df_small[["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_1.csv"),index=False)
   train_test_df_large[["seq_id","seq"]].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_large.csv"),index=False)
