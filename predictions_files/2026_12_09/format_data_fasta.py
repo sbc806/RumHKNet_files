@@ -32,7 +32,7 @@ for i,subdir in enumerate(subdirs):
 
   with open(os.path.join(kinases_dataset_path,f"fasta/{subdir}/test/test.fasta"),"w") as f:
     for j in range(0,len(test_df)):
-      seq_id=test_df.iloc["seq_id"].iloc[j]
+      seq_id=test_df["seq_id"].iloc[j]
       seq=test_df["seq"].iloc[j]
       f.write(f">{seq_id}\n")
       f.write(f"{seq}\n")
