@@ -31,7 +31,7 @@ def get_small_large(dir_path,selected_substr,small_parts):
     if small_df is None:
       small_df=i_df[i]
     else:
-      small_df=pd.concat([small_df,i_df[i])
+      small_df=pd.concat([small_df,i_df[i]])
 
   large_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_large_predicted_02_v2.csv"))
 
