@@ -50,7 +50,7 @@ def get_f_selected(all_f,selected_str):
 
   return f_selected
 
-def get_train_test(dir_path,):
+def get_train_test(dir_path):
   all_f=os.listdir(dir_path)
   train_f=[f for f in all_f if "train" in f]
   train_df=None
@@ -66,3 +66,5 @@ def get_train_test(dir_path,):
   
 get_small_large(step_1_path,"train_test",[1])
 get_small_large(step_2_path,"train_test",[1])
+get_train_test(step_3_path)
+get_train_test(step_4_path)
