@@ -12,7 +12,7 @@ def get_small_large(dir_path,selected_substr,small_parts):
   i_files={}
   
   for i in small_parts:
-    f_i=get_f(all_f,f"{selected_substr}_small_{i}")
+    f_i=get_f_i(all_f,f"{selected_substr}_small_{i}")
     i_files[i]=f_i
   i_df={}
   for i in i_files:
