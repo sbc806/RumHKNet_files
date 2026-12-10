@@ -40,7 +40,7 @@ def get_small_large(dir_path,selected_substr,small_parts):
 
   print(len(large_df),large_df.columns)
 
-def get_f_selected(f):
+def get_f_selected(f,selected_str):
   f_selected=[]
   for f in all_f:
     if selected_str in f:
