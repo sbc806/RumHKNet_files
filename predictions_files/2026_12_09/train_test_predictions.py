@@ -12,7 +12,7 @@ def get_small_large(dir_path,selected_substr,small_parts):
   i_files={}
   
   for i in small_parts:
-    f_i=get_f_i(all_f,f"{selected_substr}_small_{i}")
+    f_i=get_f_selected(all_f,f"{selected_substr}_small_{i}")
     i_files[i]=f_i
   i_df={}
   for i in i_files:
@@ -40,12 +40,12 @@ def get_small_large(dir_path,selected_substr,small_parts):
 
   print(len(large_df),large_df.columns)
 
-def get_f_i(f):
-  f_i=[]
+def get_f_selected(f):
+  f_selected=[]
   for f in all_f:
     if selected_str in f:
-      f_i.append(f)
+      f_selected.append(f)
 
-  return f_i
+  return f_selected
 
 get_small_large(step_1_path,"train_test",[1])
