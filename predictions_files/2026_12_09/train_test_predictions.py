@@ -4,7 +4,7 @@ import numpy as np
 
 
 predicted_results_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/predictions/predicted_results"
-step_1_path=os.path.join(predicted_results_path,"step_1")
+step_1_path=os.path.join(predicted_results_path,"step_1/both")
 
 
 def get_small_large(dir_path,selected_substr,small_parts):
