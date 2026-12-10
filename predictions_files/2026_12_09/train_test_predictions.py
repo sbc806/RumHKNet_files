@@ -50,5 +50,19 @@ def get_f_selected(all_f,selected_str):
 
   return f_selected
 
+def get_train_test(dir_path,):
+  all_f=os.listdir(dir_path)
+  train_f=[f for f in all_f if "train" in f]
+  train_df=None
+  for f in train_f:
+    df=pd.read_csv(os.path.join(dir_path,f))
+    if train_df is None:
+      train_df=df
+    else:
+      train_df=pd.concat([train_df,df])
+  test_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_test_predicted_02.csv"))
+  print("Train:",len(train_df),train_df.columns)
+  print("Test:",len(test_df),test_df.columns)
+  
 get_small_large(step_1_path,"train_test",[1])
 get_small_large(step_2_path,"train_test",[1])
