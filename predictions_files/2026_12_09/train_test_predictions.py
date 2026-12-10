@@ -3,4 +3,49 @@ import os as os
 import numpy as np
 
 
-predicted_results_path="/home/schen123/project/"
+predicted_results_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/predictions/predicted_results"
+step_1_path=os.path.join(predicted_results_path,"step_1")
+
+
+def get_small_large(dir_path,selected_substr,small_parts):
+  all_f=os.listdir(dir_path)
+  i_files={}
+  
+  for i in small_parts:
+    f_i=get_f(all_f,f"{selected_substr}_small_{i}")
+    i_files[i]=f_i
+  i_df={}
+  for i in i_files:
+    df_i=None
+    for f in i_files[i]:
+      df_f=pd.read_csv(os.path.join(dir_path,f))
+      if df_i is None:
+        df_i=df_f
+      else:
+        df_i=pd.concat([df_i,df_f])
+
+    i_df[i]=df_i
+
+  small_df=None
+  for i in i_df:
+    if small_df is None:
+      small_df=i_df[i]
+    else:
+      small_df=pd.concat([small_df,i_df[i])
+
+  large_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_large_predicted_02_v2.csv"))
+
+  for i in i_df:
+    print(i,len(i_df[i]),i_df[i].columns)
+
+  print(len(large_df),large_df.columns)
+
+def get_f_i(f):
+  f_i=[]
+  for f in all_f:
+    if selected_str in f:
+      f_i.append(f)
+
+  return f_i
+
+get_small_large(step_1_path,"train_test",[1])
