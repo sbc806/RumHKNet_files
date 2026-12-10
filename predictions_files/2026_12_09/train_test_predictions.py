@@ -5,7 +5,9 @@ import numpy as np
 
 predicted_results_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/predictions/predicted_results"
 step_1_path=os.path.join(predicted_results_path,"step_1/both")
-
+step_2_path=os.path.join(predicted_results_path,"step_2/both")
+step_3_path=os.path.join(predicted_results_path,"step_3/both")
+step_4_path=os.path.join(predicted_results_path,"step_4/both")
 
 def get_small_large(dir_path,selected_substr,small_parts):
   all_f=os.listdir(dir_path)
@@ -49,3 +51,4 @@ def get_f_selected(all_f,selected_str):
   return f_selected
 
 get_small_large(step_1_path,"train_test",[1])
+get_small_large(step_2_path,"train_test",[1])
