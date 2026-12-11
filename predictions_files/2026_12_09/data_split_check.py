@@ -19,8 +19,8 @@ for i,subdir in enumerate(subdirs):
   print(i,subdir,len(train_df),len(test_df))
   print(train_df.columns)
   print(test_df.columns)
-  print(train_df["seq_id"])
-  print(test_df["seq_id"])
+  # print(train_df["seq_id"])
+  # print(test_df["seq_id"])
   print()
   
   train_test_df=pd.concat([train_df,test_df],axis=0)
