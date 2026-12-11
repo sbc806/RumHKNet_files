@@ -32,6 +32,6 @@ for i,subdir in enumerate(subdirs):
     end_num=1200000
     selected_num=200000
     train_test_small_0=train_test_df_small[:end_num][["seq_id","seq"]]
-    train_test_small_0[-selected_num:].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_last_0_{selected_num}.csv"),index=False)
+    train_test_small_0[-selected_num:].to_csv(os.path.join(save_path,f"step_{i+1}/2026_12_09_train_test_small_0_last_{selected_num}.csv"),index=False)
   
   print()
