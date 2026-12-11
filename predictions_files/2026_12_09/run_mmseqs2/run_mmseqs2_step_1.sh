@@ -9,6 +9,6 @@
 
 module load mmseqs2/17-b804f StdEnv/2023 cudacore/.12.6.3
 
-cd /home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset/fasta/step_1
+cd /home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset/fasta/step_1_non_kinases_preprocessed
 
 mmseqs easy-search test.fasta train.fasta step_1_results.tsv step_1_tmp -c 0.8 --cov-mode 0 --format-mode 4
