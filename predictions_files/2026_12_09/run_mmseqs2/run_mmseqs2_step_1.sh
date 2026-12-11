@@ -2,7 +2,7 @@
 #SBATCH --account=def-guanuofa
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G
-#SBATCH --time=7-0
+#SBATCH --time=1-0
 #SBATCH --job-name=step-1-mmseqs2
 #SBATCH --output=output/step_1_mmseqs2_%j.out
 #SBATCH --err=output/step_1_mmseqs2_%j.err
