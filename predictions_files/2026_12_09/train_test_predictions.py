@@ -26,7 +26,7 @@ def get_small_large(dir_path,selected_substr,small_parts):
   
   small_df=None
   for i in i_df:
-    print(i,i_df[i]
+    print(i,i_df[i])
     if small_df is None:
       small_df=i_df[i]
     else:
