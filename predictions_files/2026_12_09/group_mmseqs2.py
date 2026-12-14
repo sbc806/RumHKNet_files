@@ -33,7 +33,7 @@ for each_step in steps:
   train.index=train["seq_id"].values
   test.index=test["seq_id"].values
   mmseqs2_results.index=mmseqs2_results["query"].values
-
+"""
   print()
   train_acc=accuracy_score(train["label"],train["pred"])
   test_acc=accuracy_score(test["label"],test["pred"])
@@ -46,7 +46,7 @@ for each_step in steps:
   print("Train Accuracy",train_acc,"Train F1 Score:",train_f1)
   print("Test Accuracy:",test_acc,"Test F1 Score:",test_f1)
   print()
-  
+ """ 
   print(len(train),len(test),len(mmseqs2_results),np.unique(mmseqs2_results["query"]).shape)
   filter_1=mmseqs2_results["fident"]<0.3
   filter_2=(mmseqs2_results["fident"]>=0.3)&(mmseqs2_results["fident"]<0.5)
@@ -65,5 +65,5 @@ for each_step in steps:
       f1=f1_score(y_true,y_pred)
     else:
       f1=f1_score(y_true,y_pred,average='macro')
-    print("Accuracy:",acc,"F1 Score:",f1)
+    print("Accuracy:",round(acc,4),"F1 Score:",round(f1,4))
   print()
