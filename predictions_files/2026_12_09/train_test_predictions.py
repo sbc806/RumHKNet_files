@@ -50,7 +50,9 @@ def get_small_large(dir_path,selected_substr,small_parts):
   small_df=small_df[["seq_id","seq","pred"]]
   large_df=large_df[["seq_id","seq","label"]]
   large_df.columns=small_df.columns
-  return pd.concat([small_df,large_df])
+  small_large_df=pd.concat([small_df,large_df])
+  print(len(small_large_df),np.unique(small_large_df["seq_id"]).shape,np.unique(small_large_df["seq"]).shape)
+  return small_large_df
   
 def get_f_selected(all_f,selected_str):
   f_selected=[]
@@ -89,6 +91,10 @@ def get_train_test(dir_path):
   return train_df, test_df
   
 small_large_df=get_small_large(step_1_path,"train_test",[0,1])
+print()
 small_large_df=get_small_large(step_2_path,"train_test",[0,1])
+print()
 train_df,test_df=get_train_test(step_3_path)
+print()
 train_df,test_df=get_train_test(step_4_path)
+print()
