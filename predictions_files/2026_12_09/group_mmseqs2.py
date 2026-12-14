@@ -9,9 +9,11 @@ steps=["step_1_non_kinases_preprocessed","extra_p_2_class_v3_kinases_only","step
 for i, each_step in enumerate(steps):
   step_results=pd.read_csv(os.path.join(fasta_path,f"{each_step}/step_{i+1}_results.tsv"),sep="\t")
   print(len(step_results),step_results.columns)
-  print(np.unique(step_results["query"]).shape)
-
+  query_unique=np.unique(step_results["query"])
+  print(len(query_unique))
+  
   step_results_unique={}
+  """
   for i in range(0,len(step_results)):
     step_results_unique[f"step_{i+1}"]={}
     query=step_results["query"].iloc[i]
@@ -22,6 +24,12 @@ for i, each_step in enumerate(steps):
       current_fident=step_results.iloc[step_results_unique[query]]["fident"]
       if fident>current_fident:
         step_results_unique[f"step_{i+1}"][query]=i
-
+  """
+  for i,query in query_unique:
+    step_results_query=step_results[step_results["query"]=query]
+    max_fident=np.argmax(step_results_query["fident"])
+    print(max_fident)
+    step_results_unique[query]=list(step_results_query.iloc[max_fident].values)
+    
   for step in step_results_unique:
     print(step,len(step_results_unique[step]))
