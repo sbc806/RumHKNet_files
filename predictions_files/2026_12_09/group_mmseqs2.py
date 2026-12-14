@@ -13,13 +13,15 @@ for i, each_step in enumerate(steps):
 
   step_results_unique={}
   for i in range(0,len(step_results)):
+    step_results_unique[f"step_{i+1}"]={}
     query=step_results["query"].iloc[i]
     fident=step_results["fident"].iloc[i]
     if query not in step_results_unique:
-      step_results_unique[query]=i
+      step_results_unique[f"step_{i+1}"][query]=i
     else:
       current_fident=step_results.iloc[step_results_unique[query]]["fident"]
       if fident>current_fident:
-        step_results_unique[query]=i
+        step_results_unique[f"step_{i+1}"][query]=i
 
-  print(len(step_results_unique))
+  for step in step_results_unique:
+    print(step,len(step_results_unique[step]))
