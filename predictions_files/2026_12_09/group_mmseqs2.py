@@ -47,7 +47,8 @@ for each_step in steps:
   print("Test Accuracy:",test_acc,"Test F1 Score:",test_f1)
   print()
    """ 
-  print(len(train),len(test),len(mmseqs2_results),np.unique(mmseqs2_results["query"]).shape)
+  # print(len(train),len(test),len(mmseqs2_results),np.unique(mmseqs2_results["query"]).shape)
+  print("Number of test sequences:",len(test),"Number of test sequences kept with -c 0.8 --cov-mode 0:",len(mmseqs2_results))
   filter_1=mmseqs2_results["fident"]<0.3
   filter_2=(mmseqs2_results["fident"]>=0.3)&(mmseqs2_results["fident"]<0.5)
   filter_3=(mmseqs2_results["fident"]>=0.5)&(mmseqs2_results["fident"]<0.7)
