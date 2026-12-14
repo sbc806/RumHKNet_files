@@ -21,7 +21,7 @@ def get_small_large(dir_path,selected_substr,small_parts):
   small_0_last_200000_0_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_0.csv"))
   small_0_last_200000_1_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv"))
   small_0_last_200000_2_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_2.csv"))
-  print(len(small_0_last_200000_0_df),len(small_0_last_200000_0_df),len(small_0_last_200000_2_df))
+  print(len(small_0_last_200000_0_df),len(small_0_last_200000_1_df),len(small_0_last_200000_2_df))
   i_df[0].append("2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv")
   
   small_df=None
