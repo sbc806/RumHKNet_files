@@ -132,7 +132,7 @@ train_df_4=train_df_4.loc[step_4_train.index]
 test_df_4=test_df_4.loc[step_4_test.index]
 
 step_datasets={"step_1":{"train":[step_1_train,train_df_1],"test":[step_1_test,test_df_1]},
-               "step_2":{"train":[step_2_train,train_df_2],"test":[step_1_test,test_df_2]},
+               "step_2":{"train":[step_2_train,train_df_2],"test":[step_2_test,test_df_2]},
                "step_3":{"train":[step_3_train,train_df_3],"test":[step_3_test,test_df_3]},
                "step_4":{"train":[step_4_train,train_df_4],"test":[step_4_test,test_df_4]}}
 for step in step_datasets:
