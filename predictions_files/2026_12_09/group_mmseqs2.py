@@ -25,11 +25,17 @@ for i, each_step in enumerate(steps):
       if fident>current_fident:
         step_results_unique[f"step_{i+1}"][query]=i
   """
+  """
   for i,query in enumerate(query_unique):
     step_results_query=step_results[step_results["query"]==query]
     max_fident=np.argmax(step_results_query["fident"])
     # print(max_fident)
     step_results_unique[query]=list(step_results_query.iloc[max_fident].values)
-    
+    """
+  top_hits = (
+    step_results.sort_values('fident', ascending=False)
+      .drop_duplicates(subset='query', keep='first'))
+  step_results_unique[f"step_{i+1}"]=top_hits
+  
   for step in step_results_unique:
     print(step,len(step_results_unique[step]))
