@@ -43,6 +43,7 @@ for each_step in steps:
 
   filters=[filter_1,filter_2,filter_3,filter_4,filter_5]
   for filter in filters:
+    print(np.sum(filter))
     selected_seq_id=mmseqs2_results[filter].index
     y_true=test.loc[selected_seq_id]["label"]
     y_pred=test.loc[selected_seq_id]["pred"]
