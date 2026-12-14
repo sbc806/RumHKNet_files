@@ -39,7 +39,7 @@ for each_step in steps:
   filter_2=(mmseqs2_results["fident"]>=0.3)&(mmseqs2_results["fident"]<0.5)
   filter_3=(mmseqs2_results["fident"]>=0.5)&(mmseqs2_results["fident"]<0.7)
   filter_4=(mmseqs2_results["fident"]>=0.7)&(mmseqs2_results["fident"]<0.9)
-  filter_5=(mmseqs2_results["fident"]>=0.9
+  filter_5=mmseqs2_results["fident"]>=0.9
 
   filters=[filter_1,filter_2,filter_3,filter_4,filter_5]
   for filter in filters:
