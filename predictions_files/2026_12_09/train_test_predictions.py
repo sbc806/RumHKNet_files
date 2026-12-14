@@ -74,7 +74,7 @@ def get_train_test(dir_path):
   print("Train:",len(train_df),train_df.columns)
   print("Test:",len(test_df),test_df.columns)
   
-get_small_large(step_1_path,"train_test",[1])
-get_small_large(step_2_path,"train_test",[1])
+get_small_large(step_1_path,"train_test",[0,1])
+get_small_large(step_2_path,"train_test",[0,1])
 get_train_test(step_3_path)
 get_train_test(step_4_path)
