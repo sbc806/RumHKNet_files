@@ -54,7 +54,7 @@ for each_step in steps:
   filter_3=(mmseqs2_results["fident"]>=0.5)&(mmseqs2_results["fident"]<0.7)
   filter_4=(mmseqs2_results["fident"]>=0.7)&(mmseqs2_results["fident"]<0.9)
   filter_5=mmseqs2_results["fident"]>=0.9
-
+  print(np.sum(filter_1)+np.sum(filter_2)+np.sum(filter_3)+np.sum(filter_4)+np.sum(filter_5))
   filters={"<0.3":filter_1,">=0.3 and <0.5":filter_2,">=0.5 and <0.7":filter_3,">=0.7 and <0.9":filter_4,">=0.9":filter_5}
   for filter in filters:
     print(filter,np.sum(filters[filter]))
