@@ -146,7 +146,7 @@ for step in step_datasets:
     elif step=="step_2":
       pred_column="pred"
     else:
-      pred_column="label"
+      pred_column="top1_label"
     acc=get_accuracy(datasets[0]["label"].values,datasets[1][pred_column].values)
     print(f"Accuracy:",acc)
   print()
