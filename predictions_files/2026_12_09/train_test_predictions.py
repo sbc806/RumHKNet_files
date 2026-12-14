@@ -2,6 +2,7 @@ import pandas as pd
 import os as os
 import numpy as np
 
+
 train_test_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset"
 step_1_train_test_path=os.path.join(train_test_path,"step_1_non_kinases_preprocessed")
 step_2_train_test_path=os.path.join(train_test_path,"extra_p_2_class_v3_kinases_only")
@@ -46,7 +47,11 @@ def get_small_large(dir_path,selected_substr,small_parts):
     print(i,len(i_df[i]),i_df[i].columns)
 
   print(len(large_df),large_df.columns)
-
+  small_df=small_df[["seq_id","seq","pred"]]
+  large_df=large_df[["seq_id","seq","label"]]
+  large_df.columns=small_df.columns
+  return pd.concat([small_df,large_df])
+  
 def get_f_selected(all_f,selected_str):
   f_selected=[]
   for f in all_f:
@@ -81,8 +86,9 @@ def get_train_test(dir_path):
   test_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_test_predicted_02.csv"))
   print("Train:",len(train_df),train_df.columns)
   print("Test:",len(test_df),test_df.columns)
+  return train_df, test_df
   
-get_small_large(step_1_path,"train_test",[0,1])
-get_small_large(step_2_path,"train_test",[0,1])
-get_train_test(step_3_path)
-get_train_test(step_4_path)
+small_large_df=get_small_large(step_1_path,"train_test",[0,1])
+small_large_df=get_small_large(step_2_path,"train_test",[0,1])
+train_df,test_df=get_train_test(step_3_path)
+train_df,test_df=get_train_test(step_4_path)
