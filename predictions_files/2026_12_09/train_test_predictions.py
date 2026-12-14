@@ -45,7 +45,7 @@ def get_small_large(dir_path,selected_substr,small_parts):
 def get_f_selected(all_f,selected_str):
   f_selected=[]
   for f in all_f:
-    if selected_str in f:
+    if selected_str in f and "last_200000" not in f:
       f_selected.append(f)
 
   return f_selected
@@ -65,7 +65,7 @@ def get_i_df(dir_path,all_f):
   
 def get_train_test(dir_path):
   all_f=os.listdir(dir_path)
-  train_f=[f for f in all_f if "train" in f and "last_200000" not in f]
+  train_f=[f for f in all_f if "train" in f]
   train_df=None
   for f in train_f:
     df=pd.read_csv(os.path.join(dir_path,f))
