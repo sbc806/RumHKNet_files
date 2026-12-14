@@ -22,4 +22,4 @@ for i, each_step in enumerate(steps):
       if fident>current_fident:
         step_results_unique[query]=i
 
-    print(len(step_results_unique))
+  print(len(step_results_unique))
