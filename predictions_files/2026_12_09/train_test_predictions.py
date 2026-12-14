@@ -16,17 +16,19 @@ def get_small_large(dir_path,selected_substr,small_parts):
   for i in small_parts:
     f_i=get_f_selected(all_f,f"{selected_substr}_small_{i}")
     i_files[i]=f_i
+  i_files[0].append("2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv")
+  for i in i_files:
+    print(i,i_files[i])
+    
   i_df=get_i_df(dir_path,i_files)
 
   small_0_last_200000_0_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_0.csv"))
   small_0_last_200000_1_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv"))
   small_0_last_200000_2_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_2.csv"))
   print(len(small_0_last_200000_0_df),len(small_0_last_200000_1_df),len(small_0_last_200000_2_df))
-  i_df[0].append("2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv")
   
   small_df=None
   for i in i_df:
-    print(i,i_df[i])
     if small_df is None:
       small_df=i_df[i]
     else:
