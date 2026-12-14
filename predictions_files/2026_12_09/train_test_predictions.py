@@ -159,5 +159,6 @@ for step in step_datasets:
       pred.columns=["seq_id","seq","pred"]
     pred["label"]=datasets[0]["label"].values
     print(pred.shape,pred.columns)
-    # pred.to_csv(f"/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset/predictions/{step}_{k}_predictions.csv",index=False)
+    print(get_accuracy(pred["label"],pred["pred"]))
+    pred.to_csv(f"/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset/predictions/{step}/{k}_predictions.csv",index=False)
   print()
