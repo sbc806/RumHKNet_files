@@ -39,4 +39,4 @@ for i, each_step in enumerate(steps):
   
 for step in step_results_unique:
   print(step,len(step_results_unique[step]))
-  step_results_unique[step].to_csv("/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases/mmseqs2/{step}_unique.tsv",sep="\t",index=False)
+  step_results_unique[step].to_csv(f"/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases/mmseqs2/{step}_results_unique.tsv",sep="\t",index=False)
