@@ -26,7 +26,7 @@ for i, each_step in enumerate(steps):
         step_results_unique[f"step_{i+1}"][query]=i
   """
   for i,query in query_unique:
-    step_results_query=step_results[step_results["query"]=query]
+    step_results_query=step_results[step_results["query"]==query]
     max_fident=np.argmax(step_results_query["fident"])
     print(max_fident)
     step_results_unique[query]=list(step_results_query.iloc[max_fident].values)
