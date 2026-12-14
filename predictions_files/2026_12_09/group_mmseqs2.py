@@ -34,7 +34,7 @@ for each_step in steps:
   test.index=test["seq_id"].values
   mmseqs2_results.index=mmseqs2_results["query"].values
   
-  print(len(train),len(test),len(mmseqs2_results),np.unique(mmseqs2_results["query"].shape)
+  print(len(train),len(test),len(mmseqs2_results),np.unique(mmseqs2_results["query"]).shape)
   filter_1=mmseqs2_results["fident"]<0.3
   filter_2=(mmseqs2_results["fident"]>=0.3)&(mmseqs2_results["fident"]<0.5)
   filter_3=(mmseqs2_results["fident"]>=0.5)&(mmseqs2_results["fident"]<0.7)
