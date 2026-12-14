@@ -91,7 +91,8 @@ def get_train_test(dir_path):
   print("Test:",len(test_df),test_df.columns)
   train_test_df=pd.concat([train_df,test_df])
   print(len(train_test_df),np.unique(train_test_df["seq_id"]).shape,np.unique(train_test_df["seq"]).shape)
-  
+  train_df.index=train_df["seq_id"].values
+  test_df.index=test_df["seq_id"].values
   return train_df, test_df
 
 
@@ -102,6 +103,9 @@ def get_train_test_dataset(dir_path):
   train_df.index=train_df["seq_id"].values
   test_df.index=test_df["seq_id"].values
   return train_df,test_df
+
+def get_accuracy(true_label,pred_label):
+  return np.sum(true_label==pred_label)/len(true_label)
   
 small_large_df_1=get_small_large(step_1_path,"train_test",[0,1])
 print()
@@ -122,3 +126,27 @@ train_df_1=small_large_df_1.loc[step_1_train.index]
 test_df_1=small_large_df_1.loc[step_1_test.index]
 train_df_2=small_large_df_2.loc[step_2_train.index]
 test_df_2=small_large_df_2.loc[step_2_test.index]
+train_df_3=train_df_3.loc[step_3_train.index]
+test_df_3=test_df_3.loc[step_3_test.index]
+train_df_4=train_df_4.loc[step_4_train.index]
+test_df_4=test_df_4.loc[step_4_test.index]
+
+step_datasets={"step_1":{"train":[step_1_train,train_df_1],"test":[step_1_test,test_df_1]},
+               "step_2":{"train":[step_2_train,train_df_2],"test":[step_1_test,test_df_2]},
+               "step_3":{"train":[step_3_train,train_df_3],"test":[step_3_test,test_df_3]},
+               "step_4":{"train":[step_4_train,train_df_4],"test":[step_4_test,test_df_4]}
+for step in step_datasets:
+  for k in step_datasets[step]:
+    print(step,k)
+    datasets=step_datasets[step][k]
+    same=datasets[0].index==datasets[1].index
+    print(np.sum(same),np.sum(~same))
+    if step=="step_1":
+      pred_column="pred"
+    elif step=="step_2":
+      pred_column="pred"
+    else:
+      pred_column="label"
+    acc=get_accuracy(datasets[0]["label"].values,datasets[1][pred_column].values)
+    print(f"Accuracy:",acc)
+  print()
