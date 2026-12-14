@@ -16,10 +16,11 @@ def get_small_large(dir_path,selected_substr,small_parts):
   for i in small_parts:
     f_i=get_f_selected(all_f,f"{selected_substr}_small_{i}")
     i_files[i]=f_i
-  i_files[0].append("2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv")
+    if i==0:
+      i_files[0].append("2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv")
   for i in i_files:
-    print(i,i_files[i])
-    
+    print(i,i_files[i],len(i_files[i]))
+  print()
   i_df=get_i_df(dir_path,i_files)
 
   small_0_last_200000_0_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_0.csv"))
