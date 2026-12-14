@@ -46,7 +46,19 @@ for each_step in steps:
   print("Train Accuracy",train_acc,"Train F1 Score:",train_f1)
   print("Test Accuracy:",test_acc,"Test F1 Score:",test_f1)
   print()
-   """ 
+   """
+
+  print()
+  test_not_mmseqs=test[~test.index.isin(mmseqs2_results.index)]
+  print("Number of test sequences not kept:",len(test_not_mmseqs))
+  acc=accuracy_score(test_not_mmseqs["label"],test_not_mmseqs["pred"])
+  if each_step=="step_1" or each_step=="step_2":
+    f1=f1_score(test_not_mmseqs["label"],test_not_mmseqs["pred"])
+  else:
+    f1=f1_score(test_not_mmseqs["label"],test_not_mmseqs["pred"],average="macro")
+  print("Accuracy:",acc,"F1 Score:",f1)
+  print()
+  
   # print(len(train),len(test),len(mmseqs2_results),np.unique(mmseqs2_results["query"]).shape)
   print("Number of test sequences:",len(test),"Number of test sequences kept with -c 0.8 --cov-mode 0:",len(mmseqs2_results))
   filter_1=mmseqs2_results["fident"]<0.3
