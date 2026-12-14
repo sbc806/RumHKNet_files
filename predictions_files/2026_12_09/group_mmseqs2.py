@@ -26,7 +26,7 @@ for step in step_results_unique:
 steps=["step_1","step_2","step_3","step_4"]
 for each_step in steps:
   print(each_step)
-  train=pd.read_csv(f"/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_datset/predictions/{each_step}/train_predictions.csv")
+  train=pd.read_csv(f"/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset/predictions/{each_step}/train_predictions.csv")
   test=pd.read_csv(f"/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset/predictions/{each_step}/test_predictions.csv")
   mmseqs2_results=pd.read_csv(f"/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset/mmseqs2_results/{each_step}_results_unique.tsv",sep="\t")
 
