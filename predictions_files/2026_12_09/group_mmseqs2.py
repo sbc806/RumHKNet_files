@@ -56,7 +56,7 @@ for each_step in steps:
     f1=f1_score(test_not_mmseqs["label"],test_not_mmseqs["pred"])
   else:
     f1=f1_score(test_not_mmseqs["label"],test_not_mmseqs["pred"],average="macro")
-  print("Accuracy:",acc,"F1 Score:",f1)
+  print("Accuracy:",round(acc,4),"F1 Score:",round(f1,4))
   print()
   
   # print(len(train),len(test),len(mmseqs2_results),np.unique(mmseqs2_results["query"]).shape)
