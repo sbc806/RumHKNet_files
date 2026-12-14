@@ -52,6 +52,7 @@ def get_small_large(dir_path,selected_substr,small_parts):
   large_df.columns=small_df.columns
   small_large_df=pd.concat([small_df,large_df])
   print(len(small_large_df),np.unique(small_large_df["seq_id"]).shape,np.unique(small_large_df["seq"]).shape)
+  small_large_df.index=small_large_df["seq_id"].values
   return small_large_df
   
 def get_f_selected(all_f,selected_str):
@@ -98,18 +99,26 @@ def get_train_test_dataset(dir_path):
   train_df=pd.read_csv(os.path.join(dir_path,"train/train.csv"))
   test_df=pd.read_csv(os.path.join(dir_path,"test/test.csv"))
   print(len(train_df),len(test_df))
+  train_df.index=train_df["seq_id"].values
+  test_df.index=test_df["seq_id"].values
   return train_df,test_df
   
-small_large_df=get_small_large(step_1_path,"train_test",[0,1])
+small_large_df_1=get_small_large(step_1_path,"train_test",[0,1])
 print()
-small_large_df=get_small_large(step_2_path,"train_test",[0,1])
+small_large_df_2=get_small_large(step_2_path,"train_test",[0,1])
 print()
-train_df,test_df=get_train_test(step_3_path)
+train_df_3,test_df_3=get_train_test(step_3_path)
 print()
-train_df,test_df=get_train_test(step_4_path)
+train_df_4,test_df_4=get_train_test(step_4_path)
 print()
 
 step_1_train,step_1_test=get_train_test_dataset(step_1_train_test_path)
 step_2_train,step_2_test=get_train_test_dataset(step_2_train_test_path)
 step_3_train,step_3_test=get_train_test_dataset(step_3_train_test_path)
 step_4_train,step_4_test=get_train_test_dataset(step_4_train_test_path)
+print()
+
+train_df_1=small_large_df_1.loc[step_1_train.index]
+test_df_1=small_large_df_1.loc[step_1_test.index]
+train_df_2=small_large_df_2.loc[step_2_train.index]
+test_df_2=small_large_df_2.loc[step_2_test.index]
