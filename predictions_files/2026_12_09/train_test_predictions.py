@@ -108,3 +108,8 @@ train_df,test_df=get_train_test(step_3_path)
 print()
 train_df,test_df=get_train_test(step_4_path)
 print()
+
+step_1_train,step_1_test=get_train_test_dataset(step_1_train_test_path)
+step_2_train,step_2_test=get_train_test_dataset(step_2_train_test_path)
+step_3_train,step_3_test=get_train_test_dataset(step_3_train_test_path)
+step_4_train,step_4_test=get_train_test_dataset(step_4_train_test_path)
