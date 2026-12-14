@@ -4,10 +4,10 @@ import numpy as np
 
 
 train_test_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset"
-step_1_train_test_path=os.path.join(train_test_path,"step_1_non_kinases_preprocessed")
-step_2_train_test_path=os.path.join(train_test_path,"extra_p_2_class_v3_kinases_only")
-step_3_train_test_path=os.path.join(train_test_path,"step_3_11_family")
-step_4_train_test_path=os.path.join(train_test_path,"extra_p_133_class_v3_batch")
+step_1_train_test_path=os.path.join(train_test_path,"step_1_non_kinases_preprocessed/protein/binary_class")
+step_2_train_test_path=os.path.join(train_test_path,"extra_p_2_class_v3_kinases_only/protein/binary_class")
+step_3_train_test_path=os.path.join(train_test_path,"step_3_11_family/protein/multi_class")
+step_4_train_test_path=os.path.join(train_test_path,"extra_p_133_class_v3_batch/protein/multi_class")
 dataset_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/predictions/predictions_dataset"
 predictions_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/predictions/predicted_results"
 step_1_path=os.path.join(predictions_path,"step_1/both")
@@ -88,7 +88,17 @@ def get_train_test(dir_path):
   test_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_test_predicted_02.csv"))
   print("Train:",len(train_df),train_df.columns)
   print("Test:",len(test_df),test_df.columns)
+  train_test_df=pd.concat([train_df,test_df])
+  print(len(train_test_df),np.unique(train_test_df["seq_id"]).shape,np.unique(train_test_df["seq"]).shape)
+  
   return train_df, test_df
+
+
+def get_train_test_dataset(dir_path):
+  train_df=pd.read_csv(os.path.join(dir_path,"train/train.csv"))
+  test_df=pd.read_csv(os.path.join(dir_path,"test/test.csv"))
+  print(len(train_df),len(test_df))
+  return train_df,test_df
   
 small_large_df=get_small_large(step_1_path,"train_test",[0,1])
 print()
