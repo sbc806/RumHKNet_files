@@ -41,13 +41,13 @@ for each_step in steps:
   filter_4=(mmseqs2_results["fident"]>=0.7)&(mmseqs2_results["fident"]<0.9)
   filter_5=mmseqs2_results["fident"]>=0.9
 
-  filters=[filter_1,filter_2,filter_3,filter_4,filter_5]
+  filters={"<0.3":filter_1,">=0.3 and <0.5":filter_2,">=0.5 and <0.7":filter_3,">=0.7 and <0.9":filter_4,">=0.9":filter_5]
   for filter in filters:
-    print(np.sum(filter))
-    selected_seq_id=mmseqs2_results[filter].index
+    print(filter,np.sum(filters[filter]))
+    selected_seq_id=mmseqs2_results[filters[filter]].index
     y_true=test.loc[selected_seq_id]["label"]
     y_pred=test.loc[selected_seq_id]["pred"]
     acc=accuracy_score(y_true,y_pred)
     f1=f1_score(y_true,y_pred)
-
+    print("Accuracy:",acc,"F1 Score:",f1)
   print()
