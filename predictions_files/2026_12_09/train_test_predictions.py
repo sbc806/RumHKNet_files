@@ -1,7 +1,7 @@
 import pandas as pd
 import os as os
 import numpy as np
-
+from sklearn.metrics import confusion_matrix
 
 train_test_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset"
 step_1_train_test_path=os.path.join(train_test_path,"step_1_non_kinases_preprocessed/protein/binary_class")
@@ -149,4 +149,7 @@ for step in step_datasets:
       pred_column="top1_label"
     acc=get_accuracy(datasets[0]["label"].values,datasets[1][pred_column].values)
     print(f"Accuracy:",acc)
+    if step=="step_1" or step=="step_2":
+      tn, fp, fn, tp = confusion_matrix(datasets[0]["label"].values,datasets[1][pred_column].values).ravel().tolist()
+      print("tn:",tn,"fp:",fp,"fn:",fn,"tp:",tp)
   print()
