@@ -16,20 +16,17 @@ def get_small_large(dir_path,selected_substr,small_parts):
   for i in small_parts:
     f_i=get_f_selected(all_f,f"{selected_substr}_small_{i}")
     i_files[i]=f_i
-  i_df={}
-  for i in i_files:
-    df_i=None
-    for f in i_files[i]:
-      df_f=pd.read_csv(os.path.join(dir_path,f))
-      if df_i is None:
-        df_i=df_f
-      else:
-        df_i=pd.concat([df_i,df_f])
+  i_df=get_i_df(dir_path,i_files)
 
-    i_df[i]=df_i
-
+  small_0_last_200000_0_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_0.csv"))
+  small_0_last_200000_1_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv"))
+  small_0_last_200000_2_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_2.csv"))
+  print(len(small_0_last_200000_0_df),len(small_0_last_200000_0_df),len(small_0_last_200000_2_df))
+  i_df[0].append("2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv")
+  
   small_df=None
   for i in i_df:
+    print(i,i_df[i]
     if small_df is None:
       small_df=i_df[i]
     else:
@@ -50,9 +47,22 @@ def get_f_selected(all_f,selected_str):
 
   return f_selected
 
+def get_i_df(dir_path,all_f):
+  i_df={}
+  for i in all_f:
+    df_i=None
+    for f in all_f[i]:
+      df_f=pd.read_csv(os.path.join(dir_path,f))
+      if df_i is None:
+        df_i=df_f
+      else:
+        df_i=pd.concat([df_i,df_f])
+    i_df[i]=df_i
+  return i_df
+  
 def get_train_test(dir_path):
   all_f=os.listdir(dir_path)
-  train_f=[f for f in all_f if "train" in f]
+  train_f=[f for f in all_f if "train" in f and "last_200000" not in f]
   train_df=None
   for f in train_f:
     df=pd.read_csv(os.path.join(dir_path,f))
