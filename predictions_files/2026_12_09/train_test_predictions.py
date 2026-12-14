@@ -152,4 +152,12 @@ for step in step_datasets:
     if step=="step_1" or step=="step_2":
       tn, fp, fn, tp = confusion_matrix(datasets[0]["label"].values,datasets[1][pred_column].values).ravel().tolist()
       print("tn:",tn,"fp:",fp,"fn:",fn,"tp:",tp)
+
+    pred=datasets[1]
+    if step=="step_3" or step=="step_4":
+      pred=pred[["seq_id","seq","top1_label"]]
+      pred.columns=["seq_id","seq","pred"]
+    pred["label"]=datasets[0]["label"].values
+    print(pred.shape,pred.columns)
+    # pred.to_csv(f"/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset/predictions/{step}_{k}_predictions.csv",index=False)
   print()
