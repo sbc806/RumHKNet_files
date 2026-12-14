@@ -7,6 +7,6 @@ fasta_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kin
 steps=["step_1","step_2","step_3","step_4"]
 
 for each_step in steps:
-  step_results=pd.read_csv(os.path.join(fasta_path,f"{each_step}/{each_step}.tsv",sep="\t"))
+  step_results=pd.read_csv(os.path.join(fasta_path,f"{each_step}/{each_step}.tsv"),sep="\t")
   print(len(step_results),step_results.columns)
   
