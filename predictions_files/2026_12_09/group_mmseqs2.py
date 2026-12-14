@@ -48,6 +48,9 @@ for each_step in steps:
     y_true=test.loc[selected_seq_id]["label"]
     y_pred=test.loc[selected_seq_id]["pred"]
     acc=accuracy_score(y_true,y_pred)
-    f1=f1_score(y_true,y_pred)
+    if each_step=="step_1" or each_step=="step_2":
+      f1=f1_score(y_true,y_pred)
+    else:
+      f1=f1_score(y_true,y_pred,average='micro')
     print("Accuracy:",acc,"F1 Score:",f1)
   print()
