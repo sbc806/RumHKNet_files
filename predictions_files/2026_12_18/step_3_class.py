@@ -179,9 +179,9 @@ for step in step_datasets:
   print("Test:",np.sum(test_same),np.sum(~test_same))
   
   train_true=step_datasets[step]["train"][0]["label"].values
-  train_pred=step_datasets[step]["train"][1]["pred"].values
+  train_pred=step_datasets[step]["train"][1][pred_column].values
   test_true=step_datasets[step]["test"][0]["label"].values
-  test_pred=step_datasets[step]["test"][1]["pred"].values
+  test_pred=step_datasets[step]["test"][1][pred_column].values
 
   unique_label=np.unique(train_true)
   print("Number of unique labels in training set:",len(unique_label))
