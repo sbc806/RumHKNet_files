@@ -183,10 +183,10 @@ for step in step_datasets:
   print("Train:",np.sum(train_same),np.sum(~train_same))
   print("Test:",np.sum(test_same),np.sum(~test_same))
   
-  train_true=step_datasets[step]["train"][0]["label"].values
-  train_pred=step_datasets[step]["train"][1][pred_column].values
-  test_true=step_datasets[step]["test"][0]["label"].values
-  test_pred=step_datasets[step]["test"][1][pred_column].values
+  train_true=step_datasets[step]["train"][0]["label"].astype(int).values
+  train_pred=step_datasets[step]["train"][1][pred_column].astype(int).values
+  test_true=step_datasets[step]["test"][0]["label"].astype(int).values
+  test_pred=step_datasets[step]["test"][1][pred_column].astype(int).values
 
   unique_label=np.unique(train_true)
   print("Number of unique labels in training set:",len(unique_label))
@@ -230,7 +230,7 @@ for step in step_datasets:
       
     if step=="step_3":
       current_class=label_family[int(label)]
-    elif current_class=="step_4":
+    elif step=="step_4":
       current_class=label_ko[int(label)]
 
     step_individual_class_performance[step]["label"].append(label)
