@@ -110,13 +110,14 @@ def get_accuracy(true_label,pred_label):
 
 def get_metrics(y_true,y_pred):
   acc=accuracy_score(y_true=y_true,y_pred=y_pred)
-  precision=precision_score(y_true=y_true,y_pred=y_pred,average='macro',labels=range(133))
-  recall=recall_score(y_true=y_true,y_pred=y_pred,average='macro',labels=range(133))
-  f1=f1_score(y_true=y_true,y_pred=y_pred,average="macro",labels=range(133))
+  precision=precision_score(y_true=y_true,y_pred=y_pred,average='macro')
+  recall=recall_score(y_true=y_true,y_pred=y_pred,average='macro')
+  f1=f1_score(y_true=y_true,y_pred=y_pred,average="macro")
   return acc,precision,recall,f1
   
-def get_confusion_matrix(y_true,y_pred):
-  cm=confusion_matrix(y_true=y_true,y_pred=y_pred,labels=[0,1]).ravel().tolist()
+def get_confusion_matrix(y_true,y_pred,label):
+  tp=np.sum(y_true==y_pred)
+  tn=np.sum(y_true!=y_pred)
   return cm[0],cm[1],cm[2],cm[3]
   
 # small_large_df_1=get_small_large(step_1_path,"train_test",[0,1])
@@ -197,7 +198,7 @@ for step in step_datasets:
     test_chosen=test_true==label
     test_true_label=test_true[test_chosen]
     test_pred_label=test_pred[test_chosen]
-    print(label,np.sum(train_chosen),len(train_true_label),len(train_pred_label),len(test_true_label),len(test_pred_label))
+    print(label,np.sum(train_chosen),len(train_true_label),len(train_pred_label),np.sum(test_chosen),len(test_true_label),len(test_pred_label))
     
     train_true_label_b=np.zeros(len(train_true_label),dtype=np.int8)
     train_pred_label_b=np.zeros(len(train_true_label),dtype=np.int8)
