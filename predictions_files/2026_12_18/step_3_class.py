@@ -232,5 +232,12 @@ for step in step_datasets:
       current_class=label_family[int(label)]
     elif current_class=="step_4":
       current_class=label_ko[int(label)]
-      
+
+    step_individual_class_performance[step]["label"].append(label)
+    step_individual_class_performance[step]["label"].append(label)
+    step_individual_class_performance[step]["class"].append(current_class)
+    step_individual_class_performance[step]["class"].append(current_class)
+    step_individual_class_performance[step]["split"].append("train")
+    step_individual_class_performance[step][split"].append("test")
+    
   print()
