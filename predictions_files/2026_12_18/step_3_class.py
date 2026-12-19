@@ -1,7 +1,7 @@
 import pandas as pd
 import os as os
 import numpy as np
-from sklearn.metrics import confusion_matrix
+from sklearn.metrics import confusion_matrix,accuracy_score,precision_score,recall_score,f1_score
 
 train_test_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset"
 step_1_train_test_path=os.path.join(train_test_path,"step_1_non_kinases_preprocessed/protein/binary_class")
