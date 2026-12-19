@@ -193,7 +193,7 @@ for step in step_datasets:
     test_true_label=test_true[test_chosen]
     test_pred_label=test_pred[test_chosen]
     
-    train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true_class,y_pred=train_pred_class)
+    train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true_label,y_pred=train_pred_label)
     test_acc,test_precision,test_recall,test_f1=get_metrics(y_true=test_true_label,y_pred=test_pred_label)
 
     if step=="step_3":
