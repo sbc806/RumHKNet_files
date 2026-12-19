@@ -1,0 +1,156 @@
+import pandas as pd
+import os as os
+import numpy as np
+from sklearn.metrics import confusion_matrix
+
+train_test_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset"
+step_1_train_test_path=os.path.join(train_test_path,"step_1_non_kinases_preprocessed/protein/binary_class")
+step_2_train_test_path=os.path.join(train_test_path,"extra_p_2_class_v3_kinases_only/protein/binary_class")
+step_3_train_test_path=os.path.join(train_test_path,"step_3_11_family/protein/multi_class")
+step_4_train_test_path=os.path.join(train_test_path,"extra_p_133_class_v3_batch/protein/multi_class")
+dataset_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/predictions/predictions_dataset"
+predictions_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/predictions/predicted_results"
+step_1_path=os.path.join(predictions_path,"step_1/both")
+step_2_path=os.path.join(predictions_path,"step_2/both")
+step_3_path=os.path.join(predictions_path,"step_3/both")
+step_4_path=os.path.join(predictions_path,"step_4/both")
+
+def get_small_large(dir_path,selected_substr,small_parts):
+  all_f=os.listdir(dir_path)
+  i_files={}
+  
+  for i in small_parts:
+    f_i=get_f_selected(all_f,f"{selected_substr}_small_{i}")
+    i_files[i]=f_i
+    if i==0:
+      i_files[0].append("2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv")
+  for i in i_files:
+    print(i,i_files[i],len(i_files[i]))
+  print()
+  i_df=get_i_df(dir_path,i_files)
+
+  small_0_last_200000_0_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_0.csv"))
+  small_0_last_200000_1_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_1.csv"))
+  small_0_last_200000_2_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_small_0_last_200000_predicted_02_1500_v3_2.csv"))
+  print(len(small_0_last_200000_0_df),len(small_0_last_200000_1_df),len(small_0_last_200000_2_df))
+  
+  small_df=None
+  for i in i_df:
+    if small_df is None:
+      small_df=i_df[i]
+    else:
+      small_df=pd.concat([small_df,i_df[i]])
+
+  large_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_train_test_large_predicted_02_v2.csv"))
+
+  for i in i_df:
+    print(i,len(i_df[i]),i_df[i].columns)
+
+  print(len(large_df),large_df.columns)
+  small_df=small_df[["seq_id","seq","pred"]]
+  large_df=large_df[["seq_id","seq","label"]]
+  large_df.columns=small_df.columns
+  small_large_df=pd.concat([small_df,large_df])
+  print(len(small_large_df),np.unique(small_large_df["seq_id"]).shape,np.unique(small_large_df["seq"]).shape)
+  small_large_df.index=small_large_df["seq_id"].values
+  return small_large_df
+  
+def get_f_selected(all_f,selected_str):
+  f_selected=[]
+  for f in all_f:
+    if selected_str in f and "last_200000" not in f:
+      f_selected.append(f)
+
+  return f_selected
+
+def get_i_df(dir_path,all_f):
+  i_df={}
+  for i in all_f:
+    df_i=None
+    for f in all_f[i]:
+      df_f=pd.read_csv(os.path.join(dir_path,f))
+      if df_i is None:
+        df_i=df_f
+      else:
+        df_i=pd.concat([df_i,df_f])
+    i_df[i]=df_i
+  return i_df
+  
+def get_train_test(dir_path):
+  all_f=os.listdir(dir_path)
+  train_f=[f for f in all_f if "train" in f]
+  train_df=None
+  for f in train_f:
+    df=pd.read_csv(os.path.join(dir_path,f))
+    if train_df is None:
+      train_df=df
+    else:
+      train_df=pd.concat([train_df,df])
+  test_df=pd.read_csv(os.path.join(dir_path,"2026_12_09_test_predicted_02.csv"))
+  print("Train:",len(train_df),train_df.columns)
+  print("Test:",len(test_df),test_df.columns)
+  train_test_df=pd.concat([train_df,test_df])
+  print(len(train_test_df),np.unique(train_test_df["seq_id"]).shape,np.unique(train_test_df["seq"]).shape)
+  train_df.index=train_df["seq_id"].values
+  test_df.index=test_df["seq_id"].values
+  return train_df, test_df
+
+
+def get_train_test_dataset(dir_path):
+  train_df=pd.read_csv(os.path.join(dir_path,"train/train.csv"))
+  test_df=pd.read_csv(os.path.join(dir_path,"test/test.csv"))
+  print(len(train_df),len(test_df))
+  train_df.index=train_df["seq_id"].values
+  test_df.index=test_df["seq_id"].values
+  return train_df,test_df
+
+def get_accuracy(true_label,pred_label):
+  return np.sum(true_label==pred_label)/len(true_label)
+  
+small_large_df_1=get_small_large(step_1_path,"train_test",[0,1])
+print()
+small_large_df_2=get_small_large(step_2_path,"train_test",[0,1])
+print()
+train_df_3,test_df_3=get_train_test(step_3_path)
+print()
+train_df_4,test_df_4=get_train_test(step_4_path)
+print()
+
+step_1_train,step_1_test=get_train_test_dataset(step_1_train_test_path)
+step_2_train,step_2_test=get_train_test_dataset(step_2_train_test_path)
+step_3_train,step_3_test=get_train_test_dataset(step_3_train_test_path)
+step_4_train,step_4_test=get_train_test_dataset(step_4_train_test_path)
+print()
+
+train_df_1=small_large_df_1.loc[step_1_train.index]
+test_df_1=small_large_df_1.loc[step_1_test.index]
+train_df_2=small_large_df_2.loc[step_2_train.index]
+test_df_2=small_large_df_2.loc[step_2_test.index]
+train_df_3=train_df_3.loc[step_3_train.index]
+test_df_3=test_df_3.loc[step_3_test.index]
+train_df_4=train_df_4.loc[step_4_train.index]
+test_df_4=test_df_4.loc[step_4_test.index]
+
+step_datasets={# "step_1":{"train":[step_1_train,train_df_1],"test":[step_1_test,test_df_1]},
+               # "step_2":{"train":[step_2_train,train_df_2],"test":[step_2_test,test_df_2]},
+               "step_3":{"train":[step_3_train,train_df_3],"test":[step_3_test,test_df_3]},
+               "step_4":{"train":[step_4_train,train_df_4],"test":[step_4_test,test_df_4]}}
+for step in step_datasets:
+  for k in step_datasets[step]:
+    print(step,k)
+    datasets=step_datasets[step][k]
+    same=datasets[0].index==datasets[1].index
+    print(np.sum(same),np.sum(~same))
+    if step=="step_1":
+      pred_column="pred"
+    elif step=="step_2":
+      pred_column="pred"
+    else:
+      pred_column="top1_label"
+    acc=accuracy_score(y_true=datasets[0]["label"].values,y_pred=datasets[1][pred_column].values)
+    print(f"Accuracy:",acc)
+    if step=="step_1" or step=="step_2":
+      tn, fp, fn, tp = confusion_matrix(datasets[0]["label"].values,datasets[1][pred_column].values).ravel().tolist()
+      print("tn:",tn,"fp:",fp,"fn:",fn,"tp:",tp)
+
+  print()
