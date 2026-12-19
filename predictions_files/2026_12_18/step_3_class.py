@@ -107,6 +107,13 @@ def get_train_test_dataset(dir_path):
 
 def get_accuracy(true_label,pred_label):
   return np.sum(true_label==pred_label)/len(true_label)
+
+def get_metrics(y_true,y_pred):
+  acc=accuracy_score(y_true=y_true,y_pred=y_pred)
+  precision=precision_score(y_true=y_true,y_pred=y_pred)
+  recall=recall_score(y_true=y_true,y_pred=y_pred)
+  f1=f1_score(y_true=y_true,y_pred=y_pred,average="macro")
+  return acc,precision,recall,f1
   
 # small_large_df_1=get_small_large(step_1_path,"train_test",[0,1])
 # print()
@@ -186,6 +193,12 @@ for step in step_datasets:
     test_true_label=test_true[test_chosen]
     test_pred_label=test_pred[test_chosen]
     
-    train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true,y_pred=train_pred)
+    train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true_class,y_pred=train_pred_class)
+    test_acc,test_precision,test_recall,test_f1=get_metrics(y_true=test_true_label,y_pred=test_pred_label)
+
+    if step=="step_3":
+      current_class=label_family[label]
+    elif current_class=="step_4":
+      current_class=label_ko[label]
       
   print()
