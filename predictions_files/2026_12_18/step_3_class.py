@@ -162,7 +162,7 @@ for ko in ko_label:
   label=ko_label[ko]
   assert label not in label_ko
   label_ko[int(label)]=ko
-print(len(label_family),len(label_ko))
+print(len(label_family),label_family.keys(),len(label_ko),label_ko.keys())
 
 step_individual_class_performance={}
 for step in step_datasets:
