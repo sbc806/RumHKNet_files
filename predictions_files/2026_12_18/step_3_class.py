@@ -200,7 +200,7 @@ for step in step_datasets:
     train_true_label_b=np.zeros(len(train_true_label))
     train_pred_label_b=np.zeros(len(train_true_label))
     test_true_label_b=np.zeros(len(test_true_label))
-    test_true_label_b=np.zeros(len(test_true_label))
+    test_pred_label_b=np.zeros(len(test_true_label))
     
     train_label_index=train_true_label==label
     train_true_label_b[train_label_index]=1
