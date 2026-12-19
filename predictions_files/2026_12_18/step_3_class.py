@@ -110,9 +110,9 @@ def get_accuracy(true_label,pred_label):
 
 def get_metrics(y_true,y_pred):
   acc=accuracy_score(y_true=y_true,y_pred=y_pred)
-  precision=precision_score(y_true=y_true,y_pred=y_pred,average='macro')
-  recall=recall_score(y_true=y_true,y_pred=y_pred,average='macro')
-  f1=f1_score(y_true=y_true,y_pred=y_pred,average="macro")
+  precision=precision_score(y_true=y_true,y_pred=y_pred,average='macro',labels=range(133))
+  recall=recall_score(y_true=y_true,y_pred=y_pred,average='macro',labels=range(133))
+  f1=f1_score(y_true=y_true,y_pred=y_pred,average="macro",labels=range(133))
   return acc,precision,recall,f1
   
 def get_confusion_matrix(y_true,y_pred):
