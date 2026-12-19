@@ -213,7 +213,7 @@ for step in step_datasets:
     test_pred_label_b[test_pred_index]=1
     
     train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true_label,y_pred=train_pred_label)
-    train_tn,train_fp,train_fn,train_tp=get_confusion_matrix(y_true,train_true_label_b,y_pred=train_pred_label_b)
+    train_tn,train_fp,train_fn,train_tp=get_confusion_matrix(y_true=train_true_label_b,y_pred=train_pred_label_b)
     
     test_acc="NA"
     test_precision="NA"
