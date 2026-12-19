@@ -199,7 +199,7 @@ for step in step_datasets:
     test_pred_label=test_pred[test_chosen]
 
     train_true_label_b=np.zeros(len(train_true_label),dtype=np.int8)
-    train_pred_label_b=np.zeros(len(train_true_label,dtype=np.int8))
+    train_pred_label_b=np.zeros(len(train_true_label),dtype=np.int8)
     test_true_label_b=np.zeros(len(test_true_label),dtype=np.int8)
     test_pred_label_b=np.zeros(len(test_true_label),dtype=np.int8)
     
