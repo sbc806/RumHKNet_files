@@ -153,22 +153,39 @@ for ko in ko_label:
   label_ko[int(label)]=ko
 print(len(label_family),len(label_ko))
 
+step_individual_class_performance={}
 for step in step_datasets:
+  step_individual_class_performance[step]={"label":[],"class":[],"split":[],"num_examples":[],"acc":[],"precision":[],"recall":[],"f1_score":[]}
   for k in step_datasets[step]:
     print(step,k)
     datasets=step_datasets[step][k]
     same=datasets[0].index==datasets[1].index
     print(np.sum(same),np.sum(~same))
-    if step=="step_1":
-      pred_column="pred"
-    elif step=="step_2":
-      pred_column="pred"
-    else:
-      pred_column="top1_label"
+    pred_column="top1_label"
     acc=accuracy_score(y_true=datasets[0]["label"].values,y_pred=datasets[1][pred_column].values)
     print(f"Accuracy:",acc)
-    if step=="step_1" or step=="step_2":
-      tn, fp, fn, tp = confusion_matrix(datasets[0]["label"].values,datasets[1][pred_column].values).ravel().tolist()
-      print("tn:",tn,"fp:",fp,"fn:",fn,"tp:",tp)
+  print()
+  
+  train_same=step_datasets[step]["train"][0].index==step_datasets[step]["train"][1].index
+  test_same=step_datasets[step]["test"][0].index==step_datasets[step]["test"][1].index
+  print("Train:",np.sum(train_same),np.sum(~train_same))
+  print("Test:",np.sum(test_same),np.sum(~test_same))
+  
+  train_true=step_datasets[step]["train"][0]["label"].values
+  train_pred=step_datasets[step]["train"][1]["pred"].values
+  test_true=step_datasets[step]["test"][0]["label"].values
+  test_pred=step_datasets[step]["test"][1]["pred"].values
 
+  unique_label=np.unique(train_true)
+  print("Number of unique labels in training set:",len(unique_label))
+  for label in unique_label:
+    train_chosen=train_true==label
+    train_true_label=train_true[train_chosen]
+    train_pred_label=train_pred[train_chosen]
+    test_chosen=test_true==label
+    test_true_label=test_true[test_chosen]
+    test_pred_label=test_pred[test_chosen]
+    
+    train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true,y_pred=train_pred)
+      
   print()
