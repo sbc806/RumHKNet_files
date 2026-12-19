@@ -167,7 +167,7 @@ print(len(label_family),len(label_ko))
 
 step_individual_class_performance={}
 for step in step_datasets:
-  step_individual_class_performance[step]={"label":[],"class":[],"split":[],"num_examples":[],"acc":[],"precision":[],"recall":[],"f1_score":[],"tn":[],"fp":[],"fn":[],"tp":[]}
+  step_individual_class_performance[step]={"label":[],"class":[],"split":[],"num_samples":[],"accuracy":[],"precision":[],"recall":[],"f1_score":[],"tn":[],"fp":[],"fn":[],"tp":[]}
   for k in step_datasets[step]:
     print(step,k)
     datasets=step_datasets[step][k]
@@ -238,6 +238,25 @@ for step in step_datasets:
     step_individual_class_performance[step]["class"].append(current_class)
     step_individual_class_performance[step]["class"].append(current_class)
     step_individual_class_performance[step]["split"].append("train")
-    step_individual_class_performance[step][split"].append("test")
-    
+    step_individual_class_performance[step]["split"].append("test")
+    step_individual_class_performance[step]["num_samples"].append(np.sum(train_chosen))
+    step_individual_class_performance[step]["num_samples"].append(np.sum(test_chosen))
+    metrics={"accuracy":[train_acc,test_acc],
+             "precision":[train_precision,test_precision],
+             "recall":[train_recall,test_recall],
+             "f1_score":[train_f1,test_f1],
+             "tn":[train_tn,test_tn],
+             "fp":[train_fp,test_fp],
+             "fn":[train_fn,test_fn],
+             "tp":[train_fp,test_fp]}
+    for metric in metrics:
+      train_metric=metrics[metric][0]
+      test_metric=metrics[metric][1]
+      step_individual_class_performance[step][metric].append(train_metric)
+      step_individual_class_performance[step][metric].append(test_metric)
+  
   print()
+
+print(step_individual_class_performance.keys())
+print(pd.DataFrame(step_individual_class_performance["step_3"]))
+print(pd.DataFrame(step_individual_class_performance["step_4"]))
