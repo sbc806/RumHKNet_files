@@ -116,8 +116,8 @@ def get_metrics(y_true,y_pred):
   return acc,precision,recall,f1
   
 def get_confusion_matrix(y_true,y_pred):
-  tn,fp,fn,tp=confusion_matrix(y_true=y_true,y_pred=y_pred).ravel().tolist()
-  return tn,fp,fn,tp
+  cm=confusion_matrix(y_true=y_true,y_pred=y_pred,labels=[0,1]).ravel().tolist()
+  return cm[0],cm[1],cm[2],cm[3]
   
 # small_large_df_1=get_small_large(step_1_path,"train_test",[0,1])
 # print()
