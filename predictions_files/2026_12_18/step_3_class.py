@@ -228,8 +228,8 @@ for step in step_datasets:
       test_tn,test_fp,test_fn,test_tp=get_confusion_matrix(y_true=test_true_label_b,y_pred=test_pred_label_b)
       
     if step=="step_3":
-      current_class=label_family[label]
+      current_class=label_family[int(label)]
     elif current_class=="step_4":
-      current_class=label_ko[label]
+      current_class=label_ko[int(label)]
       
   print()
