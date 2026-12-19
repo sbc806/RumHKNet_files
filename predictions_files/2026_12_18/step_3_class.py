@@ -110,10 +110,14 @@ def get_accuracy(true_label,pred_label):
 
 def get_metrics(y_true,y_pred):
   acc=accuracy_score(y_true=y_true,y_pred=y_pred)
-  precision=precision_score(y_true=y_true,y_pred=y_pred)
-  recall=recall_score(y_true=y_true,y_pred=y_pred)
+  precision=precision_score(y_true=y_true,y_pred=y_pred,average='macro')
+  recall=recall_score(y_true=y_true,y_pred=y_pred,average='macro')
   f1=f1_score(y_true=y_true,y_pred=y_pred,average="macro")
   return acc,precision,recall,f1
+  
+def get_confusion_matrix(y_true,y_pred):
+  tn,fp,fn,tp=confusion_matrix(y_true=y_true,y_pred=y_pred).ravel().tolist()
+  return tn,fp,fn,tp
   
 # small_large_df_1=get_small_large(step_1_path,"train_test",[0,1])
 # print()
@@ -162,7 +166,7 @@ print(len(label_family),len(label_ko))
 
 step_individual_class_performance={}
 for step in step_datasets:
-  step_individual_class_performance[step]={"label":[],"class":[],"split":[],"num_examples":[],"acc":[],"precision":[],"recall":[],"f1_score":[]}
+  step_individual_class_performance[step]={"label":[],"class":[],"split":[],"num_examples":[],"acc":[],"precision":[],"recall":[],"f1_score":[],"tn":[],"fp":[],"fn":[],"tp":[]}
   for k in step_datasets[step]:
     print(step,k)
     datasets=step_datasets[step][k]
@@ -192,10 +196,37 @@ for step in step_datasets:
     test_chosen=test_true==label
     test_true_label=test_true[test_chosen]
     test_pred_label=test_pred[test_chosen]
+
+    train_true_label_b=np.zeros(len(train_true_label))
+    train_pred_label_b=np.zeros(len(train_true_label))
+    test_true_label_b=np.zeros(len(test_true_label))
+    test_true_label_b=np.zeros(len(test_true_label))
+    
+    train_label_index=train_true_label==label
+    train_true_label_b[train_label_index]=1
+    train_pred_index=train_pred_label==label
+    train_pred_label_b[train_pred_index]=1
+
+    test_label_index=test_true_label==label
+    test_true_label_b[test_label_index]=1
+    test_pred_index=test_pred_label==label
+    test_pred_label_b[test_pred_index]=1
     
     train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true_label,y_pred=train_pred_label)
-    test_acc,test_precision,test_recall,test_f1=get_metrics(y_true=test_true_label,y_pred=test_pred_label)
-
+    train_tn,train_fp,train_fn,train_tp=get_confusion_matrix(y_true,train_true_label_b,y_pred=train_pred_label_b)
+    
+    test_acc="NA"
+    test_precision="NA"
+    test_recall="NA"
+    test_f1="NA"
+    test_tn="NA"
+    test_fp="NA"
+    test_fn="NA"
+    test_tp="NA"
+    if len(test_true_label)>0:
+      test_acc,test_precision,test_recall,test_f1=get_metrics(y_true=test_true_label,y_pred=test_pred_label)
+      test_tn,test_fp,test_fn,test_tp=get_confusion_matrix(y_true=test_true_label_b,y_pred=test_pred_label_b)
+      
     if step=="step_3":
       current_class=label_family[label]
     elif current_class=="step_4":
