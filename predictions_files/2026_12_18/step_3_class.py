@@ -2,6 +2,7 @@ import pandas as pd
 import os as os
 import numpy as np
 from sklearn.metrics import confusion_matrix,accuracy_score,precision_score,recall_score,f1_score
+import json
 
 train_test_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset"
 step_1_train_test_path=os.path.join(train_test_path,"step_1_non_kinases_preprocessed/protein/binary_class")
@@ -135,6 +136,23 @@ step_datasets={# "step_1":{"train":[step_1_train,train_df_1],"test":[step_1_test
                # "step_2":{"train":[step_2_train,train_df_2],"test":[step_2_test,test_df_2]},
                "step_3":{"train":[step_3_train,train_df_3],"test":[step_3_test,test_df_3]},
                "step_4":{"train":[step_4_train,train_df_4],"test":[step_4_test,test_df_4]}}
+
+with open("../../multiclass_files/family_label.json","r") as f:
+  family_label=json.load(f)
+with open("../../multiclass_files/label.json","r") as f:
+  ko_label=json.load(f)
+label_family={}
+for family in family_label:
+  label=family_label[family]
+  assert label not in label_family
+  label_family[int(label)]=family
+label_ko={}
+for ko in ko_label:
+  label=ko_label[ko]
+  assert label not in label_ko
+  label_ko[int(label)]=ko
+print(len(label_family),len(label_ko))
+
 for step in step_datasets:
   for k in step_datasets[step]:
     print(step,k)
