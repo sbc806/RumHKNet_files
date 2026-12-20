@@ -219,7 +219,7 @@ for step in step_datasets:
     test_pred_label_b[test_pred_index]=1
     
     train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true_label,y_pred=train_pred_label,label=label)
-    train_tn,train_fp,train_fn,train_tp=get_confusion_matrix(y_true=train_true_label_b,y_pred=train_pred_label_b,label=label)
+    train_tn,train_fp,train_fn,train_tp=get_confusion_matrix(y_true=train_true_label,y_pred=train_pred_label,label=label)
     
     test_acc="NA"
     test_precision="NA"
@@ -230,8 +230,8 @@ for step in step_datasets:
     test_fn="NA"
     test_tp="NA"
     if len(test_true_label)>0:
-      test_acc,test_precision,test_recall,test_f1=get_metrics(y_true=test_true_label,y_pred=test_pred_label)
-      test_tn,test_fp,test_fn,test_tp=get_confusion_matrix(y_true=test_true_label_b,y_pred=test_pred_label_b)
+      test_acc,test_precision,test_recall,test_f1=get_metrics(y_true=test_true_label,y_pred=test_pred_label,label=label)
+      test_tn,test_fp,test_fn,test_tp=get_confusion_matrix(y_true=test_true_label,y_pred=test_pred_label,label=label)
       
     if step=="step_3":
       current_class=label_family[int(label)]
