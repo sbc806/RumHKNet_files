@@ -116,11 +116,11 @@ def get_metrics(y_true,y_pred,label):
   return acc,precision,recall,f1
   
 def get_confusion_matrix(y_true,y_pred,label):
-  # tp=np.sum(y_true==y_pred)
-  # tn=np.sum(y_true!=y_pred)
-  # return cm[0],cm[1],cm[2],cm[3]
-  cm=multilabel_confusion_matrix(y_true=y_true,y_pred=y_pred,labels=[label])[0]
-  tn,fp,fn,tp=cm.ravel()
+  tp=np.sum(y_true==y_pred)
+  fp=0
+  fn=np.sum(y_true!=y_pred)
+  tn=0
+  assert len(y_true)==(tp+fn)
   return tn,fp,fn,tp
   
 # small_large_df_1=get_small_large(step_1_path,"train_test",[0,1])
