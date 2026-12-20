@@ -1,7 +1,7 @@
 import pandas as pd
 import os as os
 import numpy as np
-from sklearn.metrics import confusion_matrix,accuracy_score,precision_score,recall_score,f1_score
+from sklearn.metrics import confusion_matrix,accuracy_score,precision_score,recall_score,f1_score,multilabel_confusion_matrix
 import json
 
 train_test_path="/home/schen123/projects/rrg-guanuofa/schen123/kinases/2026_12_09_kinases_dataset"
@@ -108,17 +108,20 @@ def get_train_test_dataset(dir_path):
 def get_accuracy(true_label,pred_label):
   return np.sum(true_label==pred_label)/len(true_label)
 
-def get_metrics(y_true,y_pred):
+def get_metrics(y_true,y_pred,label):
   acc=accuracy_score(y_true=y_true,y_pred=y_pred)
-  precision=precision_score(y_true=y_true,y_pred=y_pred,average='macro')
-  recall=recall_score(y_true=y_true,y_pred=y_pred,average='macro')
-  f1=f1_score(y_true=y_true,y_pred=y_pred,average="macro")
+  precision=precision_score(y_true=y_true,y_pred=y_pred,average='macro',labels=[label])
+  recall=recall_score(y_true=y_true,y_pred=y_pred,average='macro',labels=[label])
+  f1=f1_score(y_true=y_true,y_pred=y_pred,average="macro",labels=[label])
   return acc,precision,recall,f1
   
 def get_confusion_matrix(y_true,y_pred,label):
-  tp=np.sum(y_true==y_pred)
-  tn=np.sum(y_true!=y_pred)
-  return cm[0],cm[1],cm[2],cm[3]
+  # tp=np.sum(y_true==y_pred)
+  # tn=np.sum(y_true!=y_pred)
+  # return cm[0],cm[1],cm[2],cm[3]
+  cm=multilabel_confusion_matrix(y_true=y_true,y_pred=y_pred,labels=[label])[0]
+  tn,fp,fn,tp=cm.ravel()
+  return tn,fp,fn,tp
   
 # small_large_df_1=get_small_large(step_1_path,"train_test",[0,1])
 # print()
@@ -215,8 +218,8 @@ for step in step_datasets:
     test_pred_index=test_pred_label==label
     test_pred_label_b[test_pred_index]=1
     
-    train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true_label,y_pred=train_pred_label)
-    train_tn,train_fp,train_fn,train_tp=get_confusion_matrix(y_true=train_true_label_b,y_pred=train_pred_label_b)
+    train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true_label,y_pred=train_pred_label,label=label)
+    train_tn,train_fp,train_fn,train_tp=get_confusion_matrix(y_true=train_true_label_b,y_pred=train_pred_label_b,label=label)
     
     test_acc="NA"
     test_precision="NA"
