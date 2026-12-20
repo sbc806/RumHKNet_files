@@ -201,7 +201,7 @@ for step in step_datasets:
     test_chosen=test_true==label
     test_true_label=test_true[test_chosen]
     test_pred_label=test_pred[test_chosen]
-    print(label,np.sum(train_chosen),len(train_true_label),len(train_pred_label),np.sum(test_chosen),len(test_true_label),len(test_pred_label))
+    # print(label,np.sum(train_chosen),len(train_true_label),len(train_pred_label),np.sum(test_chosen),len(test_true_label),len(test_pred_label))
     
     train_acc,train_precision,train_recall,train_f1=get_metrics(y_true=train_true_label,y_pred=train_pred_label,label=label)
     train_tn,train_fp,train_fn,train_tp=get_confusion_matrix(y_true=train_true_label,y_pred=train_pred_label,label=label)
