@@ -254,6 +254,6 @@ with pd.ExcelWriter("/home/schen123/projects/rrg-guanuofa/schen123/kinases/step_
   for each_step in step_individual_class_performance:
     print(each_step)
     step_df=pd.DataFrame(step_individual_class_performance[each_step])
-    step_df_sort=np.argsort(step_df["num_samples"])[::-1]
-    step_df.iloc[step_df_sort].to_excel(writer,sheet_name=each_step,index=False)
+    # step_df_sort=np.argsort(step_df["num_samples"])[::-1]
+    step_df.to_excel(writer,sheet_name=each_step,index=False)
 print("Done")
