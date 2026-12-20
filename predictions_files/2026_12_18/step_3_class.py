@@ -115,7 +115,7 @@ def get_metrics(y_true,y_pred,label):
   f1=f1_score(y_true=y_true,y_pred=y_pred,average="macro",labels=[label])
   return acc,precision,recall,f1
   
-def get_confusion_matrix(y_true,y_pred,label):
+def get_confusion_matrix(y_true,y_pred):
   tp=np.sum(y_true==y_pred)
   fp=0
   fn=np.sum(y_true!=y_pred)
@@ -215,8 +215,8 @@ for step in step_datasets:
     test_fn="NA"
     test_tp="NA"
     if len(test_true_label)>0:
-      test_acc,test_precision,test_recall,test_f1=get_metrics(y_true=test_true_label,y_pred=test_pred_label,label=label)
-      test_tn,test_fp,test_fn,test_tp=get_confusion_matrix(y_true=test_true_label,y_pred=test_pred_label,label=label)
+      test_acc,test_precision,test_recall,test_f1=get_metrics(y_true=test_true_label,y_pred=test_pred_label)
+      test_tn,test_fp,test_fn,test_tp=get_confusion_matrix(y_true=test_true_label,y_pred=test_pred_label)
       
     if step=="step_3":
       current_class=label_family[int(label)]
@@ -238,7 +238,7 @@ for step in step_datasets:
              "tn":[train_tn,test_tn],
              "fp":[train_fp,test_fp],
              "fn":[train_fn,test_fn],
-             "tp":[train_fp,test_fp]}
+             "tp":[train_tp,test_tp]}
     for metric in metrics:
       train_metric=metrics[metric][0]
       test_metric=metrics[metric][1]
